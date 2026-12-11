@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluecall Companion Host Setup Guide</title>
+  <title>BlueCall Companion Host Setup</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -13,6 +13,7 @@
       --border: #e5e7eb;
       --card: #f9fafb;
       --accent: #2563eb;
+      --accent-hover: #1d4ed8;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -22,7 +23,11 @@
         --border: #1e293b;
         --card: #1e293b;
         --accent: #60a5fa;
+        --accent-hover: #3b82f6;
       }
+    }
+    html {
+      scroll-behavior: smooth;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -33,7 +38,7 @@
       padding: 24px 16px 64px;
     }
     main {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
     h1 {
@@ -41,25 +46,60 @@
       margin-bottom: 0.25rem;
     }
     h2 {
-      font-size: 1.25rem;
-      margin-top: 2rem;
+      font-size: 1.3rem;
+      margin-top: 2.25rem;
       padding-bottom: 0.35rem;
       border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
     }
     p, li {
       font-size: 1rem;
     }
+    li {
+      margin-bottom: 0.4rem;
+    }
     .meta {
       color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
-    .highlight {
+    .highlight, .note {
       background-color: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 16px;
+      margin: 18px 0;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+    }
+    .toc {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
       margin: 20px 0;
+    }
+    .toc h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .toc ol {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: 24px;
+    }
+    @media (max-width: 600px) {
+      .toc ol {
+        columns: 1;
+      }
     }
     .btn {
       display: inline-block;
@@ -67,64 +107,391 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 8px;
-      margin-top: 8px;
+      margin: 8px 0;
+    }
+    .btn:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+    th {
+      background-color: var(--card);
+      font-weight: 600;
     }
     a {
       color: var(--accent);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Bluecall Companion Host Setup</h1>
+    <h1>BlueCall Companion Host Setup</h1>
     <p class="meta">
-      <strong>Companion App:</strong> Bluecall Host (Android)<br />
-      <strong>Developer:</strong> BarBar
+      <strong>Companion app:</strong> BlueCall Host (Android)<br />
+      <strong>Developer:</strong> BarBar<br />
+      <strong>Guide updated:</strong> December 11, 2026 &middot; current production interface
     </p>
 
     <div class="highlight">
-      <strong>Overview:</strong> Bluecall for iOS pairs locally with a secondary Android phone running <strong>Bluecall Host</strong>. All call control and live voice audio travel directly between your two devices over Bluetooth Low Energy (BLE) and optional local Wi-Fi (LAN) using authenticated encryption. No online account or cloud server is required.
+      <p style="margin-top: 0;">
+        BlueCall on your iPhone uses the SIM in a separate Android phone running <strong>BlueCall Host</strong>. Pairing, call control, and live voice use encrypted connections between the two phones over Bluetooth and, when available, local Wi-Fi.
+      </p>
+      <p>
+        Complete both kinds of setup: <strong>Android permissions and call control</strong>, plus an <strong>authorized call audio helper</strong>. A paired or connected phone can still have unfinished audio setup.
+      </p>
+      <p style="margin-bottom: 0;">
+        The iPhone client needs no separate BlueCall account. The current Android Host requires sign-in and a valid trial or subscription, with internet access for activation and periodic checks.
+      </p>
     </div>
 
-    <h2>1. Requirements</h2>
+    <nav class="toc" aria-label="Setup steps">
+      <h2>Follow these steps in order</h2>
+      <ol>
+        <li><a href="#step-1">Check your phones</a></li>
+        <li><a href="#step-2">Install and activate the Host</a></li>
+        <li><a href="#step-3">Allow Android permissions</a></li>
+        <li><a href="#step-4">Set up the audio helper</a></li>
+        <li><a href="#step-5">Finish call and background setup</a></li>
+        <li><a href="#step-6">Start the Host and show its QR</a></li>
+        <li><a href="#step-7">Pair and allow iPhone access</a></li>
+        <li><a href="#step-8">Use optional local Wi-Fi</a></li>
+        <li><a href="#step-9">Check calls and audio</a></li>
+        <li><a href="#step-10">Restart, troubleshoot or unpair</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="step-1">1. Check your phones</h2>
     <ul>
-      <li><strong>Host Phone:</strong> An Android smartphone (Android 8.0 or newer) with an active cellular SIM card and Bluetooth enabled.</li>
-      <li><strong>Client Phone:</strong> An iPhone running Bluecall for iOS with Bluetooth enabled.</li>
-      <li><strong>Optional Local Wi-Fi:</strong> Connect both phones to the same Wi-Fi network for high-definition local LAN voice audio (Bluecall automatically falls back to Bluetooth if Wi-Fi is unavailable).</li>
+      <li><strong>Android Host:</strong> Android 8.0 or later, a working cellular SIM, and Bluetooth Low Energy support. Verify a normal SIM call on this phone first.</li>
+      <li><strong>iPhone:</strong> iOS 16 or later, BlueCall installed, and Bluetooth enabled.</li>
+      <li><strong>Initial helper setup:</strong> A Wi-Fi connection for Wireless debugging on Android 11&ndash;16, or an already rooted Host for the Root helper.</li>
+      <li><strong>Internet on the Host:</strong> Needed to activate and check Host access. This is separate from the local connection carrying calls and audio.</li>
     </ul>
 
-    <h2>2. Install Bluecall Host on the Android Phone</h2>
-    <p>Download and install the signed Bluecall Host APK on your secondary Android phone:</p>
-    <p>
-      <a class="btn" href="YOUR_HOST_APK_DOWNLOAD_LINK_HERE">Download Bluecall Host APK</a>
+    <h3>Choose the helper for your Android version</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Host version</th>
+            <th>Setup from the phone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Android 8&ndash;10</strong></td>
+            <td>Root is required for setup entirely inside BlueCall. The app supports it directly through its Root helper. The internal Wireless debugging helper is unavailable on these versions.</td>
+          </tr>
+          <tr>
+            <td><strong>Android 11&ndash;16</strong></td>
+            <td>Use the <strong>Internal helper (no Shizuku app)</strong> through Wireless debugging without Root. An already rooted phone can instead use the Root helper.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      External Shizuku is a separate advanced option; on older Android versions it needs computer/ADB startup. Installing an APK, granting ordinary permissions, or having Root alone does not establish working cellular audio. Compatibility also depends on the phone model and its Android audio implementation. Versions newer than Android 16 are not covered by this helper guide.
     </p>
-    <p class="meta">If prompted by Android, allow installation from your browser to complete installing the companion APK.</p>
 
-    <h2>3. Configure the Host &amp; Display the Pairing QR Code</h2>
+    <h2 id="step-2">2. Install and activate BlueCall Host</h2>
     <ol>
-      <li>Open <strong>Bluecall Host</strong> on the Android phone.</li>
-      <li>Grant the requested Phone, Contacts (optional), Bluetooth, Microphone, and Notification permissions so the Host can bridge live cellular calls locally.</li>
-      <li>Disable battery optimization for Bluecall Host when prompted so the companion link stays reachable in the background.</li>
-      <li>Tap <strong>Pair New Client / Show Pairing QR</strong> to generate a fresh encrypted pairing QR code.</li>
+      <li>Download the signed BlueCall Host APK on the Android phone that contains the SIM.</li>
+      <li>If Android asks, allow <strong>Install unknown apps / Allow from this source</strong> for the browser or file manager opening this APK, then complete installation.</li>
+      <li>Open BlueCall Host. Sign in or create your Host account, complete email verification if requested, then use <strong>Check activation</strong>. Continue when <strong>Gateway access is active</strong> is shown.</li>
+      <li>If the account screen asks you to prepare the helper to verify your SIM, keep the SIM inserted and tap <strong>Audio helper and permission setup</strong>. Complete its phone permissions, call-control choice, and audio startup, then return to <strong>Check activation</strong>. Follow the permission/helper steps below as applicable.</li>
+      <li>If activation is unavailable or expired, contact support. If the account gate prevents you from reaching the Root helper choices on an older phone, ask support to activate Host access first; then open the helper menu described in step 4.</li>
+    </ol>
+    <p>
+      <a class="btn" href="YOUR_HOST_APK_DOWNLOAD_LINK_HERE">Download BlueCall Host APK</a>
+    </p>
+    <p class="meta">
+      Updating an existing installation with the official signed APK normally keeps its saved setup. If Android rejects an update, check that it is the correct Host package before uninstalling or clearing data.
+    </p>
+
+    <h2 id="step-3">3. Allow Android permissions</h2>
+    <p>
+      Open <strong>Settings &rarr; System Readiness</strong> inside BlueCall Host, tap the setup banner on its Home screen, or use <strong>Audio helper and permission setup</strong> from the account screen. Start with <strong>Allow phone access</strong>. Android may show several permission dialogs in succession.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>What to allow and why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nearby devices / Bluetooth</strong></td>
+            <td>On Android 12+, allow nearby-device access so the Host can advertise and connect to your client.</td>
+          </tr>
+          <tr>
+            <td><strong>Phone</strong></td>
+            <td>Allow phone status and making/managing calls. Also allow phone-number/SIM access when requested; keeping your existing Phone app on Android 12+ needs this to identify the correct SIM account.</td>
+          </tr>
+          <tr>
+            <td><strong>Microphone</strong></td>
+            <td>Allow access when requested for call audio. This ordinary permission does not replace the audio helper.</td>
+          </tr>
+          <tr>
+            <td><strong>Contacts and call logs</strong></td>
+            <td>Requested for contact names and call history. Denying them limits those features and leaves the related System Readiness item incomplete.</td>
+          </tr>
+          <tr>
+            <td><strong>Notifications</strong></td>
+            <td>Allow on Android 13+ and keep Host notifications enabled in Android Settings. The internal helper receives its pairing code through a notification.</td>
+          </tr>
+          <tr>
+            <td><strong>SMS &mdash; optional</strong></td>
+            <td>If you want messages, enable <strong>Forward text messages</strong> in System Readiness, then allow sending, receiving, and reading SMS. Leave the switch off if you only want calls.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      If a permission was denied and the dialog no longer appears, tap <strong>Review Android permissions</strong> in System Readiness, open Permissions, grant the relevant access, then return to BlueCall.
+    </p>
+
+    <h2 id="step-4">4. Set up the call audio helper</h2>
+    <p>
+      End all calls first. Open <strong>Settings &rarr; Advanced &amp; Diagnostics &rarr; Call audio helper options</strong>. The next menu is titled <strong>Call audio setup</strong>. Choose one of the following methods.
+    </p>
+    <p class="note">
+      <strong>Older Android (8&ndash;10):</strong> Use the Root helper below for setup inside the app. Your phone must already be rooted, and you must approve BlueCall Host in its superuser manager. BlueCall starts the supported helper; it does not root your phone.
+    </p>
+
+    <h3>A. Internal helper &mdash; Android 11&ndash;16, no Root required</h3>
+    <ol>
+      <li>Connect the Android Host to Wi-Fi. Open Android <strong>Settings &rarr; About phone</strong> and tap <strong>Build number</strong> seven times to enable Developer options. On Xiaomi, the entry may be <strong>OS version</strong>. Follow the phone's confirmation prompts. A rooted phone can use method B instead.</li>
+      <li>Open <strong>Developer options &rarr; Wireless debugging</strong>, turn it on, and approve access for your current network if asked.</li>
+      <li>Return to BlueCall's <strong>Call audio setup</strong> menu and choose <strong>Internal helper (no Shizuku app)</strong>. Allow phone-status and notification access if requested. During first activation, finish the earlier permission and call-control items in the account's setup shortcut; <strong>Start call audio</strong> opens the internal setup when no external Shizuku app is installed.</li>
+      <li>Tap <strong>Pair using notification</strong>. When Android Settings opens, choose <strong>Wireless debugging &rarr; Pair device with pairing code</strong>.</li>
+      <li>Keep that Android pairing dialog open. Pull down the notification shade, expand BlueCall's <strong>Waiting for pairing code</strong> notification, and tap <strong>Enter pairing code</strong>. Enter the current six-digit code shown by Android and send the notification reply.</li>
+      <li>BlueCall discovers the local connection and starts the helper automatically. Return to the app and wait for <strong>Internal helper is ready</strong>. If pairing succeeded but startup did not finish, use <strong>Start helper</strong>.</li>
+    </ol>
+    <p class="note">
+      This six-digit code authorizes the helper on the Android phone itself. It is separate from the BlueCall Host QR code that your iPhone scans in step 6.<br /><br />
+      If the notification is missing, check Android's BlueCall notification settings and enable both <strong>Call audio helper setup</strong> and <strong>Pairing code input</strong> notification categories. Return to the app and retry. If the code expired, open a fresh <strong>Pair device with pairing code</strong> dialog and use its new code.
+    </p>
+
+    <h3>B. Root helper &mdash; already rooted Android 8&ndash;16</h3>
+    <ol>
+      <li>Use BlueCall Host in the phone's main/owner Android user.</li>
+      <li>In <strong>Call audio setup</strong>, choose <strong>Root (superuser approval required)</strong>.</li>
+      <li>Approve BlueCall Host in your installed superuser manager when it asks. If you previously denied access, change that app-specific decision in the manager and retry.</li>
+      <li>Wait for <strong>Root helper ready</strong>. Then return to System Readiness and finish the remaining items.</li>
+    </ol>
+    <p class="note">
+      BlueCall supports this Root backend directly. It needs neither the Shizuku app nor Wireless debugging. If authorization is denied, expires, or is unsupported, the app reports failure; select and authorize the intended helper again.
+    </p>
+
+    <h3>C. External Shizuku &mdash; advanced alternative</h3>
+    <ol>
+      <li>Install Shizuku from its official distribution and follow the official Shizuku setup guide. On Android 11+, use Wireless debugging; older Android versions need computer/ADB startup.</li>
+      <li>Start Shizuku through ADB / Wireless debugging in <strong>shell mode</strong>. BlueCall's external Shizuku option requires shell mode. For superuser operation, select BlueCall's separate Root helper above.</li>
+      <li>Return to BlueCall's <strong>Call audio setup</strong>, choose <strong>External Shizuku</strong>, and allow BlueCall in the Shizuku permission dialog. If previously denied, review BlueCall in Shizuku's authorized apps and retry.</li>
+      <li>Return to <strong>System Readiness &rarr; Start call audio</strong> and wait until that item is complete. Seeing Shizuku running alone does not confirm that BlueCall's helper is ready.</li>
     </ol>
 
-    <h2>4. Pair Your iPhone Client</h2>
+    <h2 id="step-5">5. Finish call control and background setup</h2>
+    <p>Return to <strong>Settings &rarr; System Readiness</strong>. For <strong>Allow call control</strong>, choose the route appropriate to your phone:</p>
+    <ul>
+      <li><strong>Android 8&ndash;11:</strong> Choose BlueCall as the default Phone app in the Android role prompt. Root/helper access is still a separate requirement for remote call audio.</li>
+      <li><strong>Android 12&ndash;16:</strong> Choose BlueCall as the default Phone app, or tap <strong>Keep my current Phone app</strong> after the helper is ready. The latter uses the helper to authorize companion call control. Wait for <strong>Call control authorized. Your Phone app can stay default.</strong></li>
+    </ul>
+    <p class="note">
+      If the default-app prompt was already dismissed, use <strong>Call control options &rarr; Choose default Phone app</strong>. To configure companion control, use <strong>Enable / disable companion call control</strong>; this toggles the setting, so do not repeatedly tap it after success. A system refusal means the step is unfinished.
+    </p>
     <ol>
-      <li>Open <strong>Bluecall</strong> on your iPhone.</li>
-      <li>On the <strong>Gateway</strong> screen, tap <strong>Scan Host QR Code</strong> and point the camera at the QR code shown on the Android Host.</li>
-      <li>Grant <strong>Camera</strong> (for QR scanning), <strong>Bluetooth</strong> (for local pairing), <strong>Local Network</strong> (for local Wi-Fi audio), and <strong>Microphone</strong> (for live two-way call audio).</li>
-      <li>Once paired, the Gateway status shows <strong>Connected</strong>. You can now place outgoing calls, answer incoming calls directly on your iPhone (including on the Lock Screen via CallKit), and use the DTMF keypad.</li>
+      <li>Tap <strong>Keep BlueCall available</strong> and approve the app's battery-optimization exemption. On phones with additional app battery or autostart controls, allow BlueCall Host to run in the background.</li>
+      <li>Complete <strong>Allow call notifications</strong>. Keep relevant incoming-call notifications enabled.</li>
+      <li>Complete <strong>Show incoming calls</strong>. On Android 14+, allow BlueCall's full-screen incoming-call access on the Android Settings page, then return to the app.</li>
+      <li>Complete <strong>Allow the audio helper</strong> if an external Shizuku permission prompt appears, and <strong>Start call audio</strong> for your selected helper.</li>
+    </ol>
+    <p>
+      Check that System Readiness says <strong>Everything is ready</strong>. Setup checkmarks confirm access and helper state; the real two-way call test in step 9 checks the phone's audio path.
+    </p>
+
+    <h2 id="step-6">6. Start the Host and display its pairing QR</h2>
+    <ol>
+      <li>Keep Bluetooth enabled on the Android Host. On BlueCall's Home screen, turn on <strong>Call forwarding</strong> to start the Host. Wait for <strong>Ready for your companion</strong>.</li>
+      <li>Tap <strong>Manage devices &rarr; Add device &rarr; iPhone &middot; scan a private QR</strong>. Keep the QR visible and both phones nearby.</li>
+      <li>Scan it with BlueCall on your iPhone within five minutes. Generate a fresh QR if it expires. Treat this QR as private pairing credentials.</li>
+    </ol>
+    <p class="note">
+      Choose the <strong>iPhone QR</strong> for an iPhone. The Android-client QR and Windows code are different enrollment types. If an iPhone is already enrolled, keep its saved pairing for reconnection; replacing it requires explicitly revoking that device first.
+    </p>
+
+    <h2 id="step-7">7. Pair your iPhone and allow access</h2>
+    <ol>
+      <li>Open <strong>BlueCall &rarr; Gateway</strong>. Tap <strong>Scan Host QR code</strong>. If you already have a saved Host, expand <strong>Add / Switch Host</strong> to see this option.</li>
+      <li>Allow the camera and scan the iPhone pairing QR shown by the Android Host.</li>
+      <li>If connection does not start automatically, tap <strong>Connect to Host</strong>. Keep both apps open until Gateway shows <strong>Connected</strong> and the Host's SIM information is available.</li>
+      <li>Allow the iOS permission prompts as you use the relevant features. Review the following access before testing calls.</li>
     </ol>
 
-    <h2>5. Unpairing &amp; Support</h2>
+    <h3>Permissions on your iPhone</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Camera</strong></td>
+            <td>Scan the Host QR code.</td>
+          </tr>
+          <tr>
+            <td><strong>Bluetooth</strong></td>
+            <td>Discover and connect to the paired Host, including the Bluetooth backup path.</td>
+          </tr>
+          <tr>
+            <td><strong>Microphone</strong></td>
+            <td>Send your voice during a call.</td>
+          </tr>
+          <tr>
+            <td><strong>Local Network</strong></td>
+            <td>Reach the Host over local Wi-Fi or its hotspot. Allow when iOS asks as the local channel connects.</td>
+          </tr>
+          <tr>
+            <td><strong>Notifications</strong></td>
+            <td>Allow BlueCall alerts, sounds, and Lock Screen notifications. Focus, silent mode, and system policy may affect alert presentation.</td>
+          </tr>
+          <tr>
+            <td><strong>Contacts &mdash; optional</strong></td>
+            <td>Show your iPhone contact names and use contact features. This is separate from Android Host contacts access.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      To restore denied access, open the iPhone's <strong>Settings &rarr; Apps &rarr; BlueCall</strong> (or <strong>Settings &rarr; BlueCall</strong> on older iOS). Bluetooth, Local Network, Camera, Microphone, and Contacts access can also appear under <strong>Privacy &amp; Security</strong>; notifications are under <strong>Notifications &rarr; BlueCall</strong>.<br /><br />
+      Keep <strong>Background mode</strong> enabled in BlueCall if you want reconnect attempts while locked. Keep Bluetooth on and avoid swiping BlueCall away: force-quitting can prevent background restoration until you reopen it. Incoming calls use CallKit when iOS permits; verify locked incoming calls on your actual phone.
+    </p>
+
+    <h2 id="step-8">8. Optional: use local Wi-Fi audio</h2>
+    <ol>
+      <li>Connect both phones to the same reachable Wi-Fi network, or join the iPhone to the Android Host's hotspot using the phones' Wi-Fi settings.</li>
+      <li>On the Host, keep <strong>Settings &rarr; Automatic Wi-Fi audio &middot; Bluetooth backup</strong> enabled. On the iPhone, allow Local Network access and keep <strong>Wi-Fi primary</strong> enabled if you want Wi-Fi preferred.</li>
+      <li>Wait for Gateway to report the Wi-Fi connection. Normal automatic setup needs no manual IP address, Wi-Fi-name selection, or Location permission on the iPhone.</li>
+    </ol>
+    <p class="note">
+      Keep Bluetooth enabled for discovery and backup. Wi-Fi loss can fall back to a live Bluetooth link; losing both paths can end the session. Guest-network isolation, hotspot behavior, and OS background limits can prevent local reachability. Wi-Fi can improve the local audio link, but call quality also depends on the carrier and the Host's supported audio path.
+    </p>
+
+    <h2 id="step-9">9. Verify the complete setup</h2>
+    <ol>
+      <li>Confirm <strong>Everything is ready</strong> on the Host and <strong>Connected</strong> with the correct SIMs on the iPhone. Use <strong>Test connection</strong> to check the encrypted link.</li>
+      <li>Place a test call from BlueCall using the intended Host SIM. After the other person answers, confirm you can both hear each other. Check mute, the DTMF keypad, and ending the call.</li>
+      <li>Call the Host's SIM from another phone. Answer in BlueCall and check two-way audio. Repeat with the iPhone locked and BlueCall left running in the background.</li>
+      <li>If using Wi-Fi, finish the first test, then separately check Bluetooth-only operation and Wi-Fi reconnection. Confirm the actual route shown by Gateway.</li>
+      <li>If SMS forwarding is enabled, send and receive a test SMS with the intended SIM. An Android send result does not confirm recipient delivery.</li>
+    </ol>
+    <p class="note">
+      A successful connection test measures the link; it does not validate cellular audio, call latency, or every phone model. Use the call tests above before relying on background incoming calls.
+    </p>
+
+    <h2 id="step-10">10. Restart, troubleshoot and unpair</h2>
+
+    <h3>After restarting the Android Host</h3>
+    <ol>
+      <li>Unlock the Host, connect it to the internet, and use <strong>Account &rarr; Check activation</strong>. Host access allows up to 24 hours after a successful server check, within the active trial/subscription period. This offline allowance does not survive a phone reboot; a successful online check is required.</li>
+      <li><strong>Internal helper:</strong> Reconnect the Host to Wi-Fi, enable Wireless debugging, reopen its helper setup, and tap <strong>Start helper</strong>. Pair again only if Android forgot/revoked the debugging authorization or startup asks for it.</li>
+      <li><strong>Root helper:</strong> Reopen <strong>Call audio helper options &rarr; Root (superuser approval required)</strong>, approve access if asked, and wait for <strong>Root helper ready</strong>.</li>
+      <li><strong>External Shizuku:</strong> Restart Shizuku through ADB/Wireless debugging, then return to BlueCall and authorize/start its audio helper.</li>
+      <li>Review System Readiness, turn the Host's forwarding switch on if stopped, then reopen BlueCall on the iPhone and reconnect using the saved Host. A routine reboot does not require a new iPhone QR.</li>
+    </ol>
+
+    <h3>If setup is not working</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>What you see</th>
+            <th>What to check next</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Android 8&ndash;10 has no Wireless debugging</strong></td>
+            <td>Use BlueCall's Root helper on an already rooted phone for in-app setup. The internal helper requires Android 11&ndash;16. External Shizuku via computer/ADB is a separate advanced route.</td>
+          </tr>
+          <tr>
+            <td><strong>Helper waits for a code or times out</strong></td>
+            <td>Keep the Android pairing-code dialog open, enter its fresh six-digit code through the BlueCall notification, and check Wi-Fi plus both helper notification categories. Retry from the helper menu.</td>
+          </tr>
+          <tr>
+            <td><strong>Root access denied / helper not ready</strong></td>
+            <td>Check BlueCall Host's authorization in the superuser manager, use the owner Android user, end all calls, then select Root again. Root selection alone is not successful startup.</td>
+          </tr>
+          <tr>
+            <td><strong>Connected, but no calls or no audio</strong></td>
+            <td>Review Phone/SIM permissions, default Phone or authorized companion control, and the selected helper. Bluetooth pairing cannot supply the helper's cellular-audio access. If readiness is complete, record the exact phone model, OS, and which audio direction fails for support.</td>
+          </tr>
+          <tr>
+            <td><strong>QR rejected / enrollment expired</strong></td>
+            <td>Select the Host's iPhone enrollment and scan a fresh QR within five minutes. Do not scan the Wireless debugging code with the iPhone.</td>
+          </tr>
+          <tr>
+            <td><strong>Host not found / disconnected</strong></td>
+            <td>Confirm Host activation, forwarding on, Bluetooth on, nearby-device permission, and background access. Reopen both apps and reconnect to the saved Host before replacing pairing.</td>
+          </tr>
+          <tr>
+            <td><strong>No incoming call alert while locked</strong></td>
+            <td>Check iPhone notification settings, Focus, and Background mode; reopen a force-quit app. Check Host call control, notifications, battery access, and Android 14+ full-screen access. Retest with both screens locked.</td>
+          </tr>
+          <tr>
+            <td><strong>Wi-Fi stays off</strong></td>
+            <td>Check Local Network permission, the Host's automatic Wi-Fi option, and peer reachability. Try a network without client isolation. Bluetooth must remain enabled.</td>
+          </tr>
+          <tr>
+            <td><strong>Messages unavailable</strong></td>
+            <td>Enable Forward text messages and grant SMS permissions on the Host. Reconnect the client so it refreshes Host capabilities.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Unpair or clear local data</h3>
     <p>
-      To disconnect and remove all local pairing keys and cached data from your iPhone, open <strong>Settings → Unpair / Clear Local Data</strong> inside Bluecall.
+      On the iPhone, open <strong>Settings &rarr; Unpair / Clear Local Data</strong> in BlueCall and confirm. This disconnects and deletes saved pairing keys, local messages, call history, cached contacts, and settings on that iPhone. It does not erase the Android Host or system contacts.
     </p>
     <p>
-      <strong>Privacy Policy:</strong> <a href="https://bluecallapps.github.io/Privacy/">https://bluecallapps.github.io/Privacy/</a><br />
-      <strong>Support Contact:</strong> <a href="mailto:barbar.support@outlook.com">barbar.support@outlook.com</a>
+      To remove the Host's authorization for that client too, open <strong>Manage devices</strong> on the Android Host, open the iPhone's <strong>&ctdot;</strong> menu, choose <strong>Revoke device</strong>, and confirm. Pairing again requires a new iPhone enrollment QR.
+    </p>
+
+    <hr />
+
+    <p>
+      <strong>Privacy policy:</strong> <a href="https://bluecallapps.github.io/Privacy/">BlueCall Privacy Policy</a><br />
+      <strong>Support:</strong> <a href="mailto:barbar.support@outlook.com">barbar.support@outlook.com</a>
+    </p>
+    <p class="meta">
+      For setup help, include the Host model, Android version, iPhone/iOS version, app versions, selected helper, and exact error. Keep pairing QR codes, debugging codes, passwords, phone numbers, and message contents out of support screenshots.
     </p>
   </main>
 </body>
