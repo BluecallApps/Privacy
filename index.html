@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - [APP_NAME]</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555555;
+      --border: #e5e7eb;
+      --card: #f9fafb;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --card: #1e293b;
+        --accent: #60a5fa;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      margin: 0;
+      padding: 24px 16px 64px;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 2rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p, li {
+      font-size: 1rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+    .highlight {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>Application:</strong> [APP_NAME]<br />
+      <strong>Developer:</strong> [BarBar]<br />
+      <strong>Effective Date:</strong> December 11, 2026
+    </p>
+
+    <div class="highlight">
+      <strong>Summary:</strong> [APP_NAME] is a local peer-to-peer companion client application. All call control and live voice audio travel directly between your paired devices over local Bluetooth Low Energy (BLE) and your local Wi-Fi network (LAN) using authenticated encryption. <strong>We do not operate cloud relay servers, we do not record or store call audio, and we do not collect, sell, or track your personal data.</strong>
+    </div>
+
+    <h2>1. Overview &amp; Scope</h2>
+    <p>
+      This Privacy Policy explains how [BarBar] ("we," "our," or "us") handles information when you use the [APP_NAME] mobile application on iOS and Android (the "App"). [APP_NAME] enables you to place, answer, and manage phone calls locally through a secondary companion Android Host phone that you own and explicitly pair with the App.
+    </p>
+
+    <h2>2. Information We Do NOT Collect</h2>
+    <ul>
+      <li><strong>No Account Registration:</strong> The App does not require creating an online account or providing your name, email address, or phone number to us.</li>
+      <li><strong>No Call Recording:</strong> The App does <strong>not</strong> record, save, archive, or transcribe phone calls. Live voice audio is processed strictly in volatile memory for real-time two-way playback and transmission during an active call and is discarded immediately.</li>
+      <li><strong>No Cloud Routing or Server Storage:</strong> Voice streams, dialed digits (DTMF), caller metadata, and pairing keys are never transmitted to or stored on developer-operated servers.</li>
+      <li><strong>No Advertising or Cross-App Tracking:</strong> The App contains no third-party advertising SDKs, analytics trackers, or cross-app tracking identifiers.</li>
+    </ul>
+
+    <h2>3. Device Permissions &amp; How Data Is Processed Locally</h2>
+    <p>To function as a companion calling client, the App requests only the operating-system permissions necessary for local connectivity and live call handling:</p>
+    <ul>
+      <li>
+        <strong>Microphone (Live Call Audio):</strong> Used solely during active or connecting calls to capture your voice and stream it locally in real time to your paired companion device. Microphone audio is never accessed in the background outside a call session and is never recorded to storage.
+      </li>
+      <li>
+        <strong>Bluetooth (Bluetooth Low Energy):</strong> Used to discover, pair with, authenticate, and maintain a local companion link with your Host device, exchange call control events, and carry fallback voice audio. Bluetooth scanning is never used to infer or track your physical or geographic location.
+      </li>
+      <li>
+        <strong>Local Network (Wi-Fi / LAN):</strong> Used to establish a direct, encrypted peer-to-peer local network connection between your Client device and your paired Host device on the same network for low-latency, high-definition call audio.
+      </li>
+      <li>
+        <strong>Contacts (Optional, If Applicable):</strong> If you choose to grant Contacts access, contact names and numbers are read locally on your device solely to display caller names and help you dial numbers. Contact data is never uploaded to external servers.
+      </li>
+      <li>
+        <strong>Notifications, CallKit (iOS), &amp; Foreground Services (Android):</strong> Used to alert you to incoming calls, provide system call controls, and maintain an active companion link or active call audio session while the App runs in the background.
+      </li>
+    </ul>
+
+    <h2>4. Local Security &amp; Encryption</h2>
+    <p>
+      Pairing credentials and cryptographic keys are generated on-device and stored locally within your device's protected application storage (such as iOS Keychain or Android secure app storage). Communication between your paired Client and Host devices uses mutual authentication and encrypted session transport over both Bluetooth Low Energy and local Wi-Fi.
+    </p>
+
+    <h2>5. Optional User-Initiated Diagnostics</h2>
+    <p>
+      To assist with troubleshooting, the App maintains bounded technical telemetry in local device memory (such as transport state transitions, audio buffer underrun counts, and system crash indicators). These diagnostics contain no call audio, cryptographic keys, contact lists, or phone numbers, and they <strong>never leave your device automatically</strong>. They are shared with us only if you explicitly choose to copy or export them when contacting support.
+    </p>
+
+    <h2>6. Data Retention, Unpairing, &amp; Deletion Controls</h2>
+    <p>
+      Because we do not store personal data or user accounts on external servers, all pairing state resides locally on your devices. You can permanently delete all local pairing credentials and cached state at any time by:
+    </p>
+    <ul>
+      <li>Opening <strong>Settings</strong> inside [APP_NAME] and selecting <strong>Unpair / Clear Local Data</strong> (or Reset Pairing); or</li>
+      <li>Uninstalling [APP_NAME] from your device.</li>
+    </ul>
+    <p>
+      If you voluntarily send diagnostic logs to our support email, you may request deletion of your support correspondence at any time by contacting us at <a href="mailto:[barbar.support@outlook.com]">[barbar.support@outlook.com]</a>.
+    </p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>
+      [APP_NAME] is a general utility application and is not directed at children under the age of 13 (or the minimum required age in your jurisdiction). We do not knowingly collect personal information from children.
+    </p>
+
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy to reflect technical or legal changes. Any updates will be posted at this URL with an updated "Effective Date" at the top of the page.
+    </p>
+
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy or [APP_NAME]'s privacy practices, please contact:<br />
+      <strong>[BarBar]</strong><br />
+      Email: <a href="mailto:[barbar.support@outlook.com]">[barbar.support@outlook.com]</a>
+    </p>
+  </main>
+</body>
+</html>
